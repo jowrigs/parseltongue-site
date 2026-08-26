@@ -15,13 +15,11 @@ const initialInput: TranslationInput = {
 };
 
 const outputRows: Array<[
-  keyof Pick<TranslationResult, 'script' | 'ipa' | 'gloss' | 'back'>,
+  keyof Pick<TranslationResult, 'script' | 'ipa'>,
   string,
 ]> = [
   ['script', 'SERPENT-SCRIPT'],
   ['ipa', 'HISS-SCRIPT'],
-  ['gloss', 'GLOSS'],
-  ['back', 'BACK'],
 ];
 
 export default function Home() {
@@ -47,8 +45,8 @@ export default function Home() {
         <p className="eyebrow">Serpent-tongue, reconstructed with discipline</p>
         <h1 id="page-title">Say precisely what<br />a serpent would.</h1>
         <p className="lede">
-          Translate between English and Parseltongue with visible phonology,
-          grammar, and a literal back-translation.
+          Translate between English and Parseltongue with visible script and
+          phonology.
         </p>
       </section>
 
@@ -115,7 +113,7 @@ export default function Home() {
           <div className="panel-heading">
             <div>
               <p className="panel-kicker">Translation</p>
-              <h2 id="result-title">Four-part reading</h2>
+              <h2 id="result-title">Two-part reading</h2>
             </div>
             <span className="source-badge">Lexicon</span>
           </div>
