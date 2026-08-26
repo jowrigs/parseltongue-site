@@ -59,7 +59,7 @@ body::after {
 button, textarea, select { font: inherit; }
 button, select { cursor: pointer; }
 
-.site-shell { position: relative; z-index: 1; width: min(1180px, calc(100% - 40px)); height: 100dvh; margin: 0 auto; display: grid; grid-template-rows: 58px auto minmax(0, 1fr); gap: 10px; }
+.site-shell { position: relative; z-index: 1; width: calc(100% - 48px); height: 100dvh; margin: 0 auto; display: grid; grid-template-rows: 58px auto auto; align-content: start; gap: 10px; }
 .masthead { min-height: 58px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
 .brand { color: var(--ink); display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; letter-spacing: .02em; text-decoration: none; }
 .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #52643e; border-radius: 50%; color: var(--acid); font-family: Georgia, serif; font-style: italic; }
