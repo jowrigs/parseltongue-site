@@ -36,3 +36,15 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+node_modules/
+.venv/
+venv/
+__pycache__/
+.pnpm-store/
+.next/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
