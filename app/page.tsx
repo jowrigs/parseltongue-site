@@ -43,7 +43,7 @@ export default function Home() {
 
       <section className="hero" aria-labelledby="page-title">
         <p className="eyebrow">Serpent-tongue, reconstructed with discipline</p>
-        <h1 id="page-title">Say precisely what<br />a serpent would say.</h1>
+        <h1 id="page-title">Say precisely what{' '}<br />a serpent would say.</h1>
         <p className="lede">
           Translate between English and Parseltongue with visible script and
           phonology.
