@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://parseltongue.solusfive.dev'),
   title: 'Parseltongue Translator',
   description: 'A high-fidelity English and Parseltongue translator with visible grammar and phonology.',
-  icons: { icon: [{ url: '/favicon.png', type: 'image/png', sizes: '32x32' }] },
+  icons: { icon: [{ url: '/serpent.svg', type: 'image/svg+xml', sizes: 'any' }] },
   openGraph: {
     title: 'Parseltongue Translator',
     description: 'Say precisely what a serpent would say.',

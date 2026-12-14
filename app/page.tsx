@@ -35,40 +35,32 @@ export default function Home() {
     <main className="site-shell">
       <header className="masthead">
         <a className="brand" href="#translator" aria-label="Parseltongue Translator home">
-          <span className="brand-mark" aria-hidden="true">S</span>
+          <span className="brand-mark" aria-hidden="true" />
           <span>Parseltongue Translator</span>
         </a>
         <span className="reconstruction-note">Film-canon phonology · reconstructed grammar</span>
       </header>
 
       <section className="hero" aria-labelledby="page-title">
-        <p className="eyebrow">Serpent-tongue, reconstructed with discipline</p>
-        <h1 id="page-title">Say precisely what{' '}<br />a serpent would say.</h1>
-        <p className="lede">
-          Translate between English and Parseltongue with visible script and
-          phonology.
-        </p>
+        <h1 id="page-title">Speak in <em>Parseltongue</em></h1>
+        <p className="lede">Choose a register and explore the serpent script and its pronunciation.</p>
       </section>
 
       <section className="translator" id="translator" aria-label="Translator">
         <form className="input-panel" onSubmit={submit}>
           <div className="panel-heading">
-            <div>
-              <p className="panel-kicker">Source</p>
-              <h2>English text</h2>
-            </div>
+            <label htmlFor="source-text">{input.direction === 'EN>PT' ? 'English' : 'Parseltongue'}</label>
             <span className="word-count">
               {input.text.trim() ? input.text.trim().split(/\s+/).length : 0} words
             </span>
           </div>
 
-          <label className="sr-only" htmlFor="source-text">Text to translate</label>
           <textarea
             id="source-text"
             value={input.text}
             onChange={(event) => setInput({ ...input, text: event.target.value })}
             placeholder="Enter a command, warning, or secret…"
-            rows={7}
+            rows={3}
           />
 
           <div className="controls">
@@ -88,10 +80,10 @@ export default function Home() {
                 value={input.register}
                 onChange={(event) => setInput({ ...input, register: event.target.value as TranslationInput['register'] })}
               >
-                <option>NEUTRAL</option>
-                <option>THREAT</option>
-                <option>SUBMISSION</option>
-                <option>RITUAL</option>
+                <option value="NEUTRAL">Neutral</option>
+                <option value="THREAT">Threat</option>
+                <option value="SUBMISSION">Submission</option>
+                <option value="RITUAL">Ritual</option>
               </select>
             </label>
             <label>
@@ -100,39 +92,26 @@ export default function Home() {
                 value={input.canonMode}
                 onChange={(event) => setInput({ ...input, canonMode: event.target.value as TranslationInput['canonMode'] })}
               >
-                <option>FILM</option>
-                <option>BOOK</option>
+                <option value="FILM">Film</option>
+                <option value="BOOK">Book</option>
               </select>
             </label>
+            <button type="submit" disabled={!input.text.trim()}>Translate</button>
           </div>
-
-          <button type="submit">Translate <span aria-hidden="true">→</span></button>
         </form>
 
-        <section className="result-panel" aria-labelledby="result-title" aria-live="polite">
-          <div className="panel-heading">
-            <div>
-              <p className="panel-kicker">Translation</p>
-              <h2 id="result-title">Two-part reading</h2>
-            </div>
-            <span className="source-badge">Lexicon</span>
-          </div>
-
-          <dl className="output-list">
+        <section className="result-panel" aria-label="Translation" aria-live="polite">
+          {result.warnings.map(message => <p key={message}>{message}</p>)}
+          {result.script && <dl className="output-list">
             {outputRows.map(([key, label]) => (
               <div className={`output-row output-${key}`} key={key}>
                 <dt>{label}</dt>
                 <dd>{key === 'ipa' ? `[${result[key]}]` : result[key]}</dd>
               </div>
             ))}
-          </dl>
+          </dl>}
         </section>
       </section>
-
-      <footer>
-        <p>Reconstructed language · Canon forms are identified in the full analysis.</p>
-        <p>No decorative hissing. Every form must earn its place.</p>
-      </footer>
     </main>
   );
 }
